@@ -839,8 +839,19 @@ public class MainServlet extends HttpServlet {
 		//
 		if (Boolean.logicalAnd(file != null, throwable == null)) {
 			//
-			setHeader(response, "Content-Disposition", String.format("attachment; filename=\"%1$s.%2$s\"",
-					MapUtils.getObject(cryptProtectData, FILE_NAME), "cryptUnprotectData"));
+			String fileName = toString(MapUtils.getObject(cryptProtectData, FILE_NAME));
+			//
+			if (fileName != null && fileName.endsWith(".cryptProtectData")) {
+				//
+				fileName = StringUtils.substringBeforeLast(fileName, ".");
+				//
+			} else {
+				//
+				fileName = String.join(".", fileName, "cryptUnprotectData");
+				//
+			} // if
+				//
+			setHeader(response, "Content-Disposition", String.format("attachment; filename=\"%1$s\"", fileName));
 			//
 			try (final OutputStream os = getOutputStream(response)) {
 				//
