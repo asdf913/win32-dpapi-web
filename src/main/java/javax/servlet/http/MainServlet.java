@@ -780,21 +780,7 @@ public class MainServlet extends HttpServlet {
 				//
 		} // if
 			//
-		if (!containsKey(encodingMap, encoding)) {
-			//
-			if (containsKey(encodingMap, BASE64)) {
-				//
-				encoding = BASE64;
-				//
-			} else if (MapUtils.isNotEmpty(encodingMap)) {
-				//
-				encoding = IterableUtils.get(keySet(encodingMap), 0);
-				//
-			} // if
-				//
-		} // if
-			//
-		put(map, ENCODING, encoding);
+		put(map, ENCODING, encoding = getKey(encodingMap, encoding, BASE64));
 		//
 		forEach(cryptProtectData, (a, b) -> testAndAccept(x -> !containsKey(x, a), map, x -> put(x, a, b)));
 		//
@@ -909,6 +895,26 @@ public class MainServlet extends HttpServlet {
 			//
 	}
 
+	private static <K> K getKey(final Map<K, ?> map, final K key, final K defaultKey) {
+		//
+		if (!containsKey(map, key)) {
+			//
+			if (containsKey(map, defaultKey)) {
+				//
+				return defaultKey;
+				//
+			} else if (MapUtils.isNotEmpty(map)) {
+				//
+				return IterableUtils.get(keySet(map), 0);
+				//
+			} // if
+				//
+		} // if
+			//
+		return key;
+		//
+	}
+
 	private static String getContentType(final ServletRequest instance) {
 		return instance != null ? instance.getContentType() : null;
 	}
@@ -980,21 +986,7 @@ public class MainServlet extends HttpServlet {
 				//
 		} // if
 			//
-		if (!containsKey(encodingMap, encoding)) {
-			//
-			if (containsKey(encodingMap, BASE64)) {
-				//
-				encoding = BASE64;
-				//
-			} else if (MapUtils.isNotEmpty(encodingMap)) {
-				//
-				encoding = IterableUtils.get(keySet(encodingMap), 0);
-				//
-			} // if
-				//
-		} // if
-			//
-		put(map, ENCODING, encoding);
+		put(map, ENCODING, encoding = getKey(encodingMap, encoding, BASE64));
 		//
 		forEach(cryptProtectData, (a, b) -> testAndAccept(x -> !containsKey(x, a), map, x -> put(x, a, b)));
 		//

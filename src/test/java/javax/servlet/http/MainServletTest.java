@@ -86,7 +86,7 @@ class MainServletTest {
 			METHOD_PUT_ALL, METHOD_ADD, METHOD_EXISTS, METHOD_IS_FILE, METHOD_CAN_READ, METHOD_GET_VALUE_BY_CLASS,
 			METHOD_PUT, METHOD_CRYPT_PROTECT_DATA1, METHOD_CRYPT_PROTECT_DATA3, METHOD_CRYPT_UNPROTECT_DATA,
 			METHOD_GET_BYTES, METHOD_CONTAINS_KEY, METHOD_AND, METHOD_GET_FORM_FIELD_MAP, METHOD_GET_NOT_FORM_FIELDS,
-			METHOD_MAP_ENTRY, METHOD_HANDLE_THROWABLE = null;
+			METHOD_MAP_ENTRY, METHOD_HANDLE_THROWABLE, METHOD_GET_KEY = null;
 
 	@BeforeClass
 	static void beforeClass() throws NoSuchMethodException {
@@ -163,6 +163,8 @@ class MainServletTest {
 		//
 		(METHOD_HANDLE_THROWABLE = clz.getDeclaredMethod("handleThrowable", Throwable.class, ServletResponse.class,
 				Boolean.TYPE, Configuration.class, String.class, Map.class)).setAccessible(true);
+		//
+		(METHOD_GET_KEY = clz.getDeclaredMethod("getKey", Map.class, Object.class, Object.class)).setAccessible(true);
 		//
 	}
 
@@ -763,7 +765,9 @@ class MainServletTest {
 					|| Boolean.logicalAnd(Objects.equals(name, "mapEntry"),
 							Arrays.equals(parameterTypes, new Class<?>[] { Entry.class }))
 					|| Boolean.logicalAnd(Objects.equals(name, "toString"),
-							Arrays.equals(parameterTypes, new Class<?>[] { Object.class }))) {
+							Arrays.equals(parameterTypes, new Class<?>[] { Object.class }))
+					|| Boolean.logicalAnd(Objects.equals(name, "getKey"),
+							Arrays.equals(parameterTypes, new Class<?>[] { Map.class, Object.class, Object.class }))) {
 				//
 				Assert.assertNotNull(result, toString);
 				//
@@ -1330,6 +1334,13 @@ class MainServletTest {
 				Boolean.TRUE);
 		//
 		Assert.assertEquals(invoke(METHOD_HANDLE_THROWABLE, null, throwable, null, true, null, "", null), Boolean.TRUE);
+		//
+	}
+
+	@Test
+	void testGetKey() throws IllegalAccessException, InvocationTargetException {
+		//
+		Assert.assertNull(invoke(METHOD_GET_KEY, null, Collections.singletonMap(null, "a"), "", ""));
 		//
 	}
 
